@@ -1,0 +1,25 @@
+# Exemplo de execução agendada. Roda a demonstração (portal fictício) todo dia às 09:00 UTC
+# e guarda o resultado como artefato. Em um uso real, troque `--demo` por `--url` e leia
+# as credenciais de "Secrets" do repositório, nunca do código.
+name: coleta-agendada-demo
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: PYTHONPATH=src python -m status_sync --demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultados
+          path: data/resultados.json

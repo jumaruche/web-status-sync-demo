@@ -1,0 +1,13 @@
+[project]
+name = "status-sync-demo"
+version = "0.1.0"
+description = "Amostra: coleta o status de itens em um portal web e grava o resultado, com retentativas, logs e erros registrados."
+requires-python = ">=3.11"
+dependencies = ["requests>=2.32", "beautifulsoup4>=4.12"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
